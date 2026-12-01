@@ -1,0 +1,32 @@
+name: rollback
+on:
+  workflow_dispatch:
+    inputs:
+      image_digest:
+        description: "ECR image digest to deploy, e.g. sha256:9e44767f..."
+        required: true
+        type: string
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::817210751918:role/gha-ci-basics-deploy
+          aws-region: eu-west-1
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - run: terraform init
+        working-directory: infra
+      - run: |
+          terraform apply -auto-approve \
+            -var home_cidr=${{ vars.HOME_CIDR }} \
+            -var image_digest=${{ inputs.image_digest }}
+        working-directory: infra
