@@ -44,7 +44,12 @@ resource "aws_ecs_service" "web" {
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.web.arn
   desired_count   = 1
-  launch_type     = "FARGATE"
+  deployment_circuit_breaker {
+    enable   = true
+    rollback = true
+  }
+  wait_for_steady_state = true
+  launch_type           = "FARGATE"
 
   network_configuration {
     subnets          = data.aws_subnets.default.ids
