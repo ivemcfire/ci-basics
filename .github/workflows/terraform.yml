@@ -34,7 +34,7 @@ jobs:
       - name: current image digest
         id: img
         shell: bash
-        run: echo "digest=$(aws ecr describe-images --repository-name ci-basics --query 'sort_by(imageDetails,&imagePushedAt)[-1].imageDigest' --output text)" >> "$GITHUB_OUTPUT"
+        run: echo "digest=$(aws ecr describe-images --repository-name ci-basics --query 'sort_by(imageDetails[?imageTags], &imagePushedAt)[-1].imageDigest' --output text)" >> "$GITHUB_OUTPUT"
 
       - name: plan
         id: plan
