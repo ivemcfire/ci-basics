@@ -8,7 +8,7 @@ resource "aws_ecs_cluster" "main" {
 
 resource "aws_cloudwatch_log_group" "web" {
   name              = "/ecs/${var.name}"
-  retention_in_days = 1
+  retention_in_days = 7
 }
 
 resource "aws_ecs_task_definition" "web" {
