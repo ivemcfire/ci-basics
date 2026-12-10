@@ -87,6 +87,7 @@ jobs:
   deploy:
     needs: push-image
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: prod
     permissions:
       id-token: write

@@ -64,7 +64,9 @@ resource "aws_ecs_service" "web" {
     container_name   = "web"
     container_port   = 8080
   }
-
+  lifecycle {
+    ignore_changes = [desired_count]
+  }
   # the listener must exist before the service may register targets
   depends_on = [aws_lb_listener.http]
 }
