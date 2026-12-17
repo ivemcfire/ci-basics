@@ -30,3 +30,15 @@ resource "aws_iam_role_policy" "exec_ssm" {
   role   = aws_iam_role.exec.id
   policy = data.aws_iam_policy_document.exec_ssm.json
 }
+data "aws_iam_policy_document" "exec_secrets" {
+  statement {
+    actions   = ["secretsmanager:GetSecretValue"]
+    resources = [aws_db_instance.db.master_user_secret[0].secret_arn]
+  }
+}
+
+resource "aws_iam_role_policy" "exec_secrets" {
+  name   = "${var.name}-exec-secrets"
+  role   = aws_iam_role.exec.id
+  policy = data.aws_iam_policy_document.exec_secrets.json
+}

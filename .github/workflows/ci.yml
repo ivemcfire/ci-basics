@@ -84,6 +84,7 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.login.outputs.registry }}/ci-basics:${{ github.sha }}
+          build-args: GIT_SHA=${{ github.sha }}
   deploy:
     needs: push-image
     runs-on: ubuntu-latest
