@@ -24,10 +24,15 @@ resource "aws_ecs_task_definition" "web" {
     image        = "${data.aws_ecr_repository.web.repository_url}@${var.image_digest}"
     essential    = true
     portMappings = [{ containerPort = 8080, protocol = "tcp" }]
-    secrets = [{
-      name      = "APP_MESSAGE"
-      valueFrom = local.app_message_arn
-    }]
+    environment = [
+      { name = "DB_HOST", value = aws_db_instance.db.address },
+      { name = "DB_NAME", value = aws_db_instance.db.db_name },
+      { name = "DB_USER", value = aws_db_instance.db.username },
+    ]
+    secrets = [
+      { name = "APP_MESSAGE", valueFrom = local.app_message_arn },
+      { name = "DB_PASSWORD", valueFrom = "${aws_db_instance.db.master_user_secret[0].secret_arn}:password::" },
+    ]
     logConfiguration = {
       logDriver = "awslogs"
       options = {
@@ -36,6 +41,15 @@ resource "aws_ecs_task_definition" "web" {
         "awslogs-stream-prefix" = "web"
       }
     }
+    environment = [
+      { name = "DB_HOST", value = aws_db_instance.db.address },
+      { name = "DB_NAME", value = aws_db_instance.db.db_name },
+      { name = "DB_USER", value = aws_db_instance.db.username },
+    ]
+    secrets = [
+      { name = "APP_MESSAGE", valueFrom = local.app_message_arn },
+      { name = "DB_PASSWORD", valueFrom = "${aws_db_instance.db.master_user_secret[0].secret_arn}:password::" },
+    ]
   }])
 }
 
