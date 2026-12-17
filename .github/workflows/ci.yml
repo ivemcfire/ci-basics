@@ -84,11 +84,11 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.login.outputs.registry }}/ci-basics:${{ github.sha }}
-          build-args: GIT_SHA=${{ github.sha }}
-  deploy:
+
+          deploy:
     needs: push-image
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     environment: prod
     permissions:
       id-token: write
